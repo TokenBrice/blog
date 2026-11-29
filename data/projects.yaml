@@ -36,21 +36,48 @@ projects:
     url: https://github.com/TokenBrice/claude-ville
     group: build
     mark: img/projects/claudeville-mark.svg
+    github: true
     role:
-      en: Maintainer of the multi-provider fork
-      fr: Mainteneur du fork multi-fournisseurs
+      en: Builder and maintainer
+      fr: Développeur et mainteneur
     home_summary:
       en: Your AI coding sessions, in a pixel-art village.
       fr: Vos sessions de code avec l’IA dans un village en pixel art.
     summary:
-      en: "ClaudeVille is a local, read-only dashboard that turns your AI coding sessions into a pixel-art village. See what’s running, what’s waiting for approval, and where your tokens are going without hopping between terminals."
-      fr: "ClaudeVille est un tableau de bord local, en lecture seule, qui transforme vos sessions de code avec l’IA en village de pixel art. Voyez quelles sessions tournent, lesquelles attendent une validation et combien de jetons elles consomment, sans passer d’un terminal à l’autre."
+      en: "I reimagined ClaudeVille as a living isometric pixel-art village. Coding agents head to the forge to write code, gather at the archive to read, and rest at the tavern. Behind the village is a local, read-only dashboard that tracks approvals, token usage, and unpushed commits across ten coding agent providers."
+      fr: "J’ai réinventé ClaudeVille en village isométrique vivant, tout en pixel art. Les agents vont à la forge pour coder, aux archives pour lire et à la taverne pour se reposer. Derrière le village, un tableau de bord local en lecture seule suit les validations en attente, la consommation de jetons et les commits pas encore poussés, avec dix fournisseurs d’agents de code."
     preview:
       resource: projects/claudeville-activity-panel.png
-      upstream: https://github.com/honorstudio/claude-ville
       alt:
         en: Pixel-art village with agent status indicators and an open agent activity panel.
         fr: Village en pixel art avec les indicateurs d’état des agents et un panneau d’activité ouvert.
       caption:
         en: "ClaudeVille’s World view and activity panel. The sessions shown are simulated."
         fr: "Le village et le panneau d’activité de ClaudeVille. Les sessions à l’écran sont simulées."
+
+  - id: hobotnica
+    name: Hobotnica
+    url: https://github.com/TokenBrice/hobotnica
+    group: build
+    mark: img/projects/hobotnica-mark.svg
+    github: true
+    projects_only: true
+    role:
+      en: Builder and maintainer
+      fr: Développeur et mainteneur
+    summary:
+      en: "Hobotnica is a local cockpit for running coding agents in parallel. Give each task its own Git worktree, watch subagents work, and compare their outputs side by side. It works with Claude Code, Codex, Google Antigravity, and ACP agents like GLM using your existing CLI logins, with no cloud relay."
+      fr: "Hobotnica est un poste de pilotage local pour faire travailler plusieurs agents de code en parallèle. Isolez chaque tâche dans son propre worktree Git, suivez les sous-agents en direct et comparez leurs résultats côte à côte. Claude Code, Codex, Google Antigravity et les agents ACP comme GLM utilisent vos connexions CLI existantes, sans relais dans le cloud."
+  - id: githobotnica
+    name: GitHobotnica
+    url: https://github.com/TokenBrice/GitHobotnica
+    group: build
+    mark: img/projects/githobotnica-mark.svg
+    github: true
+    projects_only: true
+    role:
+      en: Builder and maintainer
+      fr: Développeur et mainteneur
+    summary:
+      en: "GitHobotnica is a desktop Git client that puts GitHub pull requests, checks, and issues next to your local commit history. Review a diff, leave inline comments, check CI, and merge without switching to a browser."
+      fr: "GitHobotnica est un client Git de bureau qui réunit les pull requests, les vérifications CI et les issues GitHub à côté de votre historique local. Relisez un diff, commentez les lignes et fusionnez une pull request sans passer par le navigateur."

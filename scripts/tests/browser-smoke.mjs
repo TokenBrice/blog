@@ -184,12 +184,26 @@ try {
     );
     assert.deepEqual(
       await page.$$eval(".project-profile", (sections) => sections.map((section) => section.id)),
-      ["pharos", "claudeville", "polaris"],
+      ["pharos", "claudeville", "hobotnica", "githobotnica", "polaris"],
     );
     assert.equal(
       await page.$eval("#claudeville .project-profile__links a", (link) => link.href),
       "https://github.com/TokenBrice/claude-ville",
     );
+    for (const [id, name, repo] of [
+      ["hobotnica", "Hobotnica", "hobotnica"],
+      ["githobotnica", "GitHobotnica", "GitHobotnica"],
+    ]) {
+      assert.equal(await page.$eval(`#${id}-title`, (heading) => heading.textContent.trim()), name);
+      assert.equal(
+        await page.$eval(`#${id} .project-profile__links a`, (link) => link.href),
+        "https://github.com/TokenBrice/" + repo,
+      );
+      assert.ok(await page.$eval(`#${id} .project-mark img`, async (img, projectId) => {
+        await img.decode();
+        return img.naturalWidth > 0 && img.src.endsWith(`/${projectId}-mark.svg`);
+      }, id));
+    }
     const preview = await page.$eval("#claudeville figure", async (figure) => {
       const img = figure.querySelector("img");
       img.scrollIntoView();
@@ -197,7 +211,7 @@ try {
       return {
         alt: img.alt,
         caption: figure.querySelector("figcaption").textContent,
-        credit: figure.querySelector("figcaption a").href,
+        links: figure.querySelectorAll("figcaption a").length,
         local: new URL(img.currentSrc).origin === location.origin,
         responsive: Boolean(img.srcset && img.width && img.height),
       };
@@ -205,7 +219,7 @@ try {
     assert.ok(preview.alt && preview.local && preview.responsive);
     await assertProjectPreviewFits(projects);
     assert.match(preview.caption, /simulat|simulées/i);
-    assert.equal(preview.credit, "https://github.com/honorstudio/claude-ville");
+    assert.equal(preview.links, 0);
     await screenshot(`${lang ? "fr" : "en"}-projects-preview-desktop`);
     await page.evaluate(() => window.scrollTo(0, 0));
     await screenshot(`${lang ? "fr" : "en"}-projects-desktop`);
@@ -223,6 +237,11 @@ try {
       page.select("#i18n-switch select", alternate),
     ]);
     assert.equal(new URL(page.url()).pathname, alternate);
+    await go(lang ? "/fr/a-propos/" : "/about/");
+    assert.deepEqual(
+      await page.$$eval(".about-project-roles li a", (links) => links.map((link) => link.hash)),
+      ["#pharos", "#polaris", "#claudeville"],
+    );
     await go(lang + "/shows/");
     assert.ok(await page.$eval("main h1", (heading) => /archive/i.test(heading.textContent)));
     assert.ok(await page.$eval(".site-footer", (footer, prefix) =>

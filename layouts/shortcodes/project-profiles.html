@@ -11,7 +11,7 @@
         <p class="project-profile__role">{{ index .role $lang }}</p>
         <p>{{ index .summary $lang }}</p>
         <ul class="project-profile__links">
-            <li><a href="{{ .url }}">{{ if .preview }}{{ T "projectsGithub" }}{{ else }}{{ .name }}{{ end }}</a></li>
+            <li><a href="{{ .url }}">{{ if .github }}{{ T "projectsGithub" }}{{ else }}{{ .name }}{{ end }}</a></li>
             {{- with .docs }}
             <li><a href="{{ . }}">{{ T "projectsDocs" }}</a></li>
             {{- end }}
@@ -26,7 +26,7 @@
             {{- with resources.Get .resource }}
             <figure class="project-profile__preview">
                 {{ partial "helper/picture.html" (dict "src" . "alt" (index $preview.alt $lang) "sizes" "(max-width: 767px) 100vw, 850px") }}
-                <figcaption>{{ index $preview.caption $lang }} {{ T "projectsUpstream" }} <a href="{{ $preview.upstream }}">honorstudio/claude-ville</a>.</figcaption>
+                <figcaption>{{ index $preview.caption $lang }}</figcaption>
             </figure>
             {{- else }}
                 {{ errorf "Missing project preview: %s" $preview.resource }}

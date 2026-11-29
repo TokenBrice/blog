@@ -676,6 +676,3 @@ other = "Voir sur GitHub"
 
 [projectsDocs]
 other = "Documentation"
-
-[projectsUpstream]
-other = "Projet d’origine :"

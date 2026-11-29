@@ -24,7 +24,7 @@ J’ai suivi la DeFi sur Ethereum depuis les débuts de MakerDAO. Ici, j’écri
 
 Mon fil conducteur : faire en sorte qu’il existe davantage de protocoles qui fonctionnent sans tiers de confiance, et qu’on sache les reconnaître. C’est dans cet esprit que j’ai cofondé [The DeFi Collective](https://deficollective.org/) avec Nils Bundi et Florian Prantl en 2023.
 
-Je crée et maintiens Pharos et le fork multi-fournisseurs de ClaudeVille. J’ai cofondé Polaris et j’y reste conseiller stratégique. Retrouvez le détail sur la page [Projets](/fr/projets/).
+Je développe et maintiens Pharos et ClaudeVille. J’ai cofondé Polaris et j’y reste conseiller stratégique. Retrouvez le détail sur la page [Projets](/fr/projets/).
 
 {{< project-roles >}}
 

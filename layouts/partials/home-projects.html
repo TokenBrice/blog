@@ -7,7 +7,7 @@
         {{- end }}
     </div>
     <div class="home-projects__grid">
-        {{- range hugo.Data.projects.projects }}
+        {{- range where hugo.Data.projects.projects "projects_only" "ne" true }}
         {{- $project := . -}}
         <article class="home-projects__project" data-project="{{ .id }}">
             <h3 class="home-projects__name">
