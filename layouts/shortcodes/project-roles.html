@@ -2,7 +2,7 @@
 {{- with $page.Site.GetPage "/page/projects" }}
     {{- $projects := .RelPermalink -}}
     <ul class="about-project-roles">
-        {{- range hugo.Data.projects.projects }}
+        {{- range where hugo.Data.projects.projects "projects_only" "ne" true }}
         <li>
             <a href="{{ $projects }}#{{ .id }}">{{ partial "project-mark.html" (dict "project" . "size" 24) }}<span>{{ .name }}</span></a>
             <span>{{ index .role $page.Language.Lang }}</span>

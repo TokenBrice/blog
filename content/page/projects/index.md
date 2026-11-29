@@ -2,7 +2,7 @@
 title: Projects
 slug: projects
 date: 2026-11-21
-description: "The projects I build, maintain, or advise: Pharos, ClaudeVille, Polaris, and earlier DeFi work."
+description: "The projects I build or advise, from stablecoin analytics to tools for coding agents and GitHub."
 license: CC BY-NC-SA 4.0
 toc: false
 readingTime: false

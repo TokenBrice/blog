@@ -22,7 +22,7 @@ I’ve followed DeFi on Ethereum since the early days of MakerDAO. I write about
 
 My north star is simple: more protocols worth calling trustless, and more people able to tell the difference. That’s why I co-founded [The DeFi Collective](https://deficollective.org/) with Nils Bundi and Florian Prantl in 2023.
 
-I build and maintain Pharos and the multi-provider ClaudeVille fork. I co-founded Polaris and remain involved as a strategic advisor. See [Projects](/projects/) for more.
+I build and maintain Pharos and ClaudeVille. I co-founded Polaris and remain involved as a strategic advisor. See [Projects](/projects/) for more.
 
 {{< project-roles >}}
 

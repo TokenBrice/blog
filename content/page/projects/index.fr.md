@@ -2,7 +2,7 @@
 title: Projets
 slug: projets
 date: 2026-11-21
-description: "Les projets que je crée, maintiens ou accompagne : Pharos, ClaudeVille, Polaris et mes engagements passés."
+description: "Les projets que je développe ou accompagne, de l’analyse des stablecoins aux outils pour les agents de code et GitHub."
 license: CC BY-NC-SA 4.0
 toc: false
 readingTime: false
