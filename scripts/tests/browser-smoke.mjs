@@ -74,6 +74,7 @@ async function screenshot(name) {
 async function assertProjectPreviewFits(route, id) {
   const bounds = await page.$eval(`#${id} .project-profile__preview`, async (figure) => {
     const img = figure.querySelector("img");
+    img.scrollIntoView();
     await img.decode();
     const edges = (element) => {
       const { left, right, width } = element.getBoundingClientRect();
@@ -407,6 +408,7 @@ try {
     assert.deepEqual(missing, [], `Responsive image attributes: ${route}`);
     if (route === "/projects/" || route === "/fr/projets/") {
       for (const id of projectPreviewIds) await assertProjectPreviewFits(route, id);
+      await page.evaluate(() => window.scrollTo(0, 0));
     }
     assert.ok(
       await page.evaluate(
