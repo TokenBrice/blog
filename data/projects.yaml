@@ -47,13 +47,13 @@ projects:
       en: "I reimagined ClaudeVille as a living isometric pixel-art village. Coding agents head to the forge to write code, gather at the archive to read, and rest at the tavern. Behind the village is a local, read-only dashboard that tracks approvals, token usage, and unpushed commits across ten coding agent providers."
       fr: "J’ai réinventé ClaudeVille en village isométrique vivant, tout en pixel art. Les agents vont à la forge pour coder, aux archives pour lire et à la taverne pour se reposer. Derrière le village, un tableau de bord local en lecture seule suit les validations en attente, la consommation de jetons et les commits pas encore poussés, avec dix fournisseurs d’agents de code."
     preview:
-      resource: projects/claudeville-activity-panel.png
+      resource: projects/claudeville-world-day.png
       alt:
-        en: Pixel-art village with agent status indicators and an open agent activity panel.
-        fr: Village en pixel art avec les indicateurs d’état des agents et un panneau d’activité ouvert.
+        en: Isometric pixel-art island with a project sidebar and coding agent status indicators.
+        fr: Île isométrique en pixel art avec une barre latérale de projets et les indicateurs d’état des agents.
       caption:
-        en: "ClaudeVille’s World view and activity panel. The sessions shown are simulated."
-        fr: "Le village et le panneau d’activité de ClaudeVille. Les sessions à l’écran sont simulées."
+        en: "ClaudeVille’s village by day. The coding sessions shown are simulated."
+        fr: "Le village de ClaudeVille de jour. Les sessions à l’écran sont simulées."
 
   - id: hobotnica
     name: Hobotnica
@@ -68,16 +68,31 @@ projects:
     summary:
       en: "Hobotnica is a local cockpit for running coding agents in parallel. Give each task its own Git worktree, watch subagents work, and compare their outputs side by side. It works with Claude Code, Codex, Google Antigravity, and ACP agents like GLM using your existing CLI logins, with no cloud relay."
       fr: "Hobotnica est un poste de pilotage local pour faire travailler plusieurs agents de code en parallèle. Isolez chaque tâche dans son propre worktree Git, suivez les sous-agents en direct et comparez leurs résultats côte à côte. Claude Code, Codex, Google Antigravity et les agents ACP comme GLM utilisent vos connexions CLI existantes, sans relais dans le cloud."
-  - id: githobotnica
-    name: GitHobotnica
-    url: https://github.com/TokenBrice/GitHobotnica
+    preview:
+      resource: projects/hobotnica-cockpit.png
+      alt:
+        en: Two coding agent sessions side by side in Hobotnica, with an isometric ClaudeVille island alongside.
+        fr: Deux sessions d’agents côte à côte dans Hobotnica, à côté d’une île isométrique de ClaudeVille.
+      caption:
+        en: "Hobotnica’s side-by-side session view, with ClaudeVille open alongside."
+        fr: "Deux sessions en parallèle dans Hobotnica, avec ClaudeVille ouvert à côté."
+  - id: pharosville
+    name: PharosVille
+    url: https://pharosville.pharos.watch/
     group: build
-    mark: img/projects/githobotnica-mark.svg
-    github: true
+    mark: img/projects/pharosville-mark.svg
     projects_only: true
     role:
       en: Builder and maintainer
       fr: Développeur et mainteneur
     summary:
-      en: "GitHobotnica is a desktop Git client that puts GitHub pull requests, checks, and issues next to your local commit history. Review a diff, leave inline comments, check CI, and merge without switching to a browser."
-      fr: "GitHobotnica est un client Git de bureau qui réunit les pull requests, les vérifications CI et les issues GitHub à côté de votre historique local. Relisez un diff, commentez les lignes et fusionnez une pull request sans passer par le navigateur."
+      en: "PharosVille turns live Pharos data into a maritime observatory that looks like a woodblock print. Stablecoins sail between blockchain ports as ships sized by supply. The lighthouse beam shows the Pharos Stability Index, while waves, weather, and fog reflect peg deviations, market stress, and stale data. The interactive harbour needs a larger screen."
+      fr: "PharosVille transforme les données de Pharos en direct en un observatoire maritime aux airs de gravure sur bois. Les stablecoins naviguent entre les ports des blockchains sous forme de navires dont la taille reflète l’offre en circulation. Le faisceau du phare représente l’indice de stabilité de Pharos ; la houle, la météo et le brouillard traduisent les écarts à la parité, les tensions du marché et l’ancienneté des données. Le port interactif nécessite un écran assez grand."
+    preview:
+      resource: projects/pharosville-harbour.png
+      alt:
+        en: The Lighthouse of Alexandria overlooking an island harbour with sailing ships and a stone bridge.
+        fr: Le phare d’Alexandrie domine un port insulaire où naviguent des voiliers, près d’un pont de pierre.
+      caption:
+        en: "The lighthouse and the Archipelago of the Middle Sea in PharosVille."
+        fr: "Le phare et l’archipel de la Mer du Milieu dans PharosVille."
