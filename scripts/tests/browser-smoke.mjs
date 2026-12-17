@@ -61,6 +61,7 @@ const executablePath =
 let browser;
 let page;
 const errors = [];
+const projectPreviewIds = ["claudeville", "hobotnica", "pharosville"];
 async function go(route) {
   await page.goto(root + route, { waitUntil: "networkidle0" });
 }
@@ -70,9 +71,10 @@ async function screenshot(name) {
     fullPage: false,
   });
 }
-async function assertProjectPreviewFits(route) {
-  const bounds = await page.$eval("#claudeville .project-profile__preview", async (figure) => {
+async function assertProjectPreviewFits(route, id) {
+  const bounds = await page.$eval(`#${id} .project-profile__preview`, async (figure) => {
     const img = figure.querySelector("img");
+    img.scrollIntoView();
     await img.decode();
     const edges = (element) => {
       const { left, right, width } = element.getBoundingClientRect();
@@ -96,7 +98,7 @@ async function assertProjectPreviewFits(route) {
     fits(bounds.figure, bounds.content) &&
       fits(bounds.picture, bounds.figure) &&
       fits(bounds.image, bounds.figure),
-    `ClaudeVille preview fits ${route} at ${page.viewport().width}px: ${JSON.stringify(bounds)}`,
+    `${id} preview fits ${route} at ${page.viewport().width}px: ${JSON.stringify(bounds)}`,
   );
 }
 try {
@@ -184,42 +186,44 @@ try {
     );
     assert.deepEqual(
       await page.$$eval(".project-profile", (sections) => sections.map((section) => section.id)),
-      ["pharos", "claudeville", "hobotnica", "githobotnica", "polaris"],
+      ["pharos", ...projectPreviewIds, "polaris"],
     );
     assert.equal(
       await page.$eval("#claudeville .project-profile__links a", (link) => link.href),
       "https://github.com/TokenBrice/claude-ville",
     );
-    for (const [id, name, repo] of [
-      ["hobotnica", "Hobotnica", "hobotnica"],
-      ["githobotnica", "GitHobotnica", "GitHobotnica"],
+    for (const [id, name, url] of [
+      ["hobotnica", "Hobotnica", "https://github.com/TokenBrice/hobotnica"],
+      ["pharosville", "PharosVille", "https://pharosville.pharos.watch/"],
     ]) {
       assert.equal(await page.$eval(`#${id}-title`, (heading) => heading.textContent.trim()), name);
       assert.equal(
         await page.$eval(`#${id} .project-profile__links a`, (link) => link.href),
-        "https://github.com/TokenBrice/" + repo,
+        url,
       );
       assert.ok(await page.$eval(`#${id} .project-mark img`, async (img, projectId) => {
         await img.decode();
         return img.naturalWidth > 0 && img.src.endsWith(`/${projectId}-mark.svg`);
       }, id));
     }
-    const preview = await page.$eval("#claudeville figure", async (figure) => {
-      const img = figure.querySelector("img");
-      img.scrollIntoView();
-      await img.decode();
-      return {
-        alt: img.alt,
-        caption: figure.querySelector("figcaption").textContent,
-        links: figure.querySelectorAll("figcaption a").length,
-        local: new URL(img.currentSrc).origin === location.origin,
-        responsive: Boolean(img.srcset && img.width && img.height),
-      };
-    });
-    assert.ok(preview.alt && preview.local && preview.responsive);
-    await assertProjectPreviewFits(projects);
-    assert.match(preview.caption, /simulat|simulées/i);
-    assert.equal(preview.links, 0);
+    for (const id of projectPreviewIds) {
+      const preview = await page.$eval(`#${id} figure`, async (figure) => {
+        const img = figure.querySelector("img");
+        img.scrollIntoView();
+        await img.decode();
+        return {
+          alt: img.alt,
+          caption: figure.querySelector("figcaption").textContent,
+          links: figure.querySelectorAll("figcaption a").length,
+          local: new URL(img.currentSrc).origin === location.origin,
+          responsive: Boolean(img.srcset && img.width && img.height),
+        };
+      });
+      assert.ok(preview.alt && preview.caption && preview.local && preview.responsive);
+      await assertProjectPreviewFits(projects, id);
+      if (id === "claudeville") assert.match(preview.caption, /simulat|simulées/i);
+      assert.equal(preview.links, 0);
+    }
     await screenshot(`${lang ? "fr" : "en"}-projects-preview-desktop`);
     await page.evaluate(() => window.scrollTo(0, 0));
     await screenshot(`${lang ? "fr" : "en"}-projects-desktop`);
@@ -403,7 +407,8 @@ try {
     );
     assert.deepEqual(missing, [], `Responsive image attributes: ${route}`);
     if (route === "/projects/" || route === "/fr/projets/") {
-      await assertProjectPreviewFits(route);
+      for (const id of projectPreviewIds) await assertProjectPreviewFits(route, id);
+      await page.evaluate(() => window.scrollTo(0, 0));
     }
     assert.ok(
       await page.evaluate(
